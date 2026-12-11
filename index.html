@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú heladería</title>
+<meta name="claude:search" content="Menú digital de una heladería para ver en el celular después de escanear un código QR. Muestra helados, malteadas, ensaladas de frutas y toppings con precios, separados por categorías con un buscador. Estilo de carta de heladería en rosado fresa y verde menta con un cono dibujado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, de barrio, rápido de leer con una mano
+   IDEA: la carta pegada en la vitrina de la heladería, con borde festoneado
+   PICTURE: un cono de tres bolas (fresa, menta, chocolate) grande arriba
+   COLOUR and TYPE: rosado fresa dominante, menta de apoyo, chocolate como tinta; Fredoka + Nunito
+   LAYOUT: cabecera con cono, barra de categorías fija, lista de productos con precios alineados */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f9,#1e1216);--card:light-dark(#ffffff,#2a1a20);--ink:light-dark(#3b2118,#fbe9ee);--soft:light-dark(#7a5a50,#c9aab3);--pink:#ff7aa2;--pinkbg:light-dark(#ffd3e0,#5a2236);--mint:light-dark(#9fe3c9,#2f6b57);--choc:#5b3222;--line:light-dark(#f3d6de,#43282f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pinkbg);position:relative;padding:28px 0 46px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:radial-gradient(circle at 11px 0,transparent 11px,var(--bg) 11.5px) 0 0/22px 22px repeat-x}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
+.hero h1{font-size:clamp(34px,9vw,52px);color:var(--ink)}
+.hero p{margin:10px 0 0;color:var(--soft);font-size:16px}
+.tag{display:inline-block;margin-top:14px;background:var(--card);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+.cone{width:150px;height:200px;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(2deg)}}
+.sample{font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:420px){.hgrid{grid-template-columns:minmax(0,1fr) 104px}.cone{width:104px;height:140px}}
+</style>
+<header class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Heladería La Nevada</h1>
+      <p>Helado artesanal hecho cada mañana con fruta de la región.</p>
+      <span class="tag">Abierto todos los días · 11 a.m. – 9 p.m.</span>
+      <div class="sample">Nombre, productos y precios de ejemplo.</div>
+    </div>
+    <svg class="cone" viewBox="0 0 150 200" aria-hidden="true">
+      <path d="M40 98 L75 192 L110 98 Z" fill="#e0a25e"/>
+      <path d="M40 98 L75 192 L75 98 Z" fill="#c8853f"/>
+      <g stroke="#a86a2c" stroke-width="2" opacity=".7"><path d="M50 112 L98 112 M56 132 L93 132 M62 152 L88 152"/><path d="M52 100 L82 170 M68 100 L96 140 M98 100 L68 170 M84 100 L56 140"/></g>
+      <circle cx="75" cy="84" r="34" fill="#5b3222"/><circle cx="64" cy="74" r="10" fill="#7a4732"/>
+      <circle cx="52" cy="62" r="28" fill="#9fe3c9"/><circle cx="44" cy="54" r="8" fill="#c8f2e2"/>
+      <circle cx="98" cy="62" r="28" fill="#ff7aa2"/><circle cx="90" cy="52" r="8" fill="#ffb3c9"/>
+      <circle cx="75" cy="34" r="26" fill="#fff1e0"/><circle cx="68" cy="26" r="7" fill="#fff"/>
+      <circle cx="75" cy="8" r="7" fill="#e2264d"/><path d="M75 2 q6 -6 10 -2" stroke="#3a7d44" stroke-width="2.5" fill="none"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--choc);border-color:var(--choc);color:#fff}
+.chip:focus-visible,.q:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.q{width:100%;margin-top:10px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Nunito,sans-serif;padding:0 14px}
+</style>
+<nav class="bar" aria-label="Categorías">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <input class="q" id="q" type="search" placeholder="Buscar sabor o producto…" aria-label="Buscar en el menú">
+  </div>
+</nav>
+
+<style>
+main{padding:8px 0 40px}
+.sec{margin-top:26px}
+.sec h2{font-size:28px;display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.sec .note{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item h3{font-size:19px;font-weight:600}
+.item p{margin:2px 0 0;color:var(--soft);font-size:15px;grid-column:1}
+.price{font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;white-space:nowrap;text-align:right;grid-row:1}
+.badge{display:inline-block;margin-left:6px;font:700 12px Nunito,sans-serif;background:var(--mint);color:var(--ink);border-radius:99px;padding:2px 8px;vertical-align:middle}
+.empty{padding:40px 0;text-align:center;color:var(--soft)}
+footer{background:var(--mint);padding:24px 0;text-align:center;font-size:15px}
+footer a{color:inherit;font-weight:700}
+</style>
+<main class="wrap" id="menu"></main>
+<footer>
+  <div class="wrap">Pedidos y domicilios por WhatsApp: <strong>300 000 0000</strong><br>Precios en pesos colombianos, IVA incluido.</div>
+</footer>
+
+<script>
+{
+const menu=[
+ {id:"conos",name:"Conos y vasos",color:"#ff7aa2",note:"Escoge tus sabores en la vitrina.",items:[
+  ["Cono sencillo","1 bola de cualquier sabor",4500],
+  ["Cono doble","2 bolas, puedes mezclar sabores",7500],
+  ["Cono triple","3 bolas + salsa a tu gusto",10500],
+  ["Vaso familiar","1 litro, hasta 4 sabores",24000]]},
+ {id:"sabores",name:"Sabores",color:"#9fe3c9",note:"Todos los días hay al menos 12 sabores.",items:[
+  ["Fresa con crema","",0,"Favorito"],["Chocolate oscuro","",0],["Vainilla",'',0],["Arequipe","",0],
+  ["Maracuyá","Sin lácteos",0,"Vegano"],["Mora","Sin lácteos",0,"Vegano"],["Café de la casa","Hecho con café de la región",0],["Ron con pasas","",0]]},
+ {id:"copas",name:"Copas",color:"#e0a25e",note:"",items:[
+  ["Copa Nevada","3 bolas, fresas, crema chantilly y galleta",14000,"Favorito"],
+  ["Banana split","Banano, 3 bolas, salsa de chocolate y maní",15500],
+  ["Brownie con helado","Brownie tibio con 1 bola de vainilla",11000]]},
+ {id:"malteadas",name:"Malteadas",color:"#5b3222",note:"Vaso de 16 oz.",items:[
+  ["Malteada clásica","Vainilla, fresa o chocolate",11000],
+  ["Malteada de arequipe","Con trozos de galleta",12500],
+  ["Frappé de café","Café frío, helado y crema",12000]]},
+ {id:"frutas",name:"Ensaladas de frutas",color:"#e2264d",note:"",items:[
+  ["Ensalada sencilla","Fruta picada, crema y queso",10000],
+  ["Ensalada con helado","Fruta, 2 bolas, crema y queso",14000]]},
+ {id:"toppings",name:"Adicionales",color:"#c8853f",note:"",items:[
+  ["Salsa extra","Chocolate, mora o arequipe",1500],
+  ["Chispas o maní","",1500],["Crema chantilly","",2000],["Bola adicional","",3500]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cop=n=>n?"$"+n.toLocaleString("es-CO"):"";
+const chips=document.getElementById("chips"),box=document.getElementById("menu"),q=document.getElementById("q");
+let cat="todo";
+chips.innerHTML=[["todo","Todo"],...menu.map(c=>[c.id,c.name])].map(([id,n])=>`<button class="chip" data-id="${id}" aria-pressed="${id==="todo"}">${esc(n)}</button>`).join("");
+const render=()=>{
+  const t=q.value.trim().toLowerCase();
+  const html=menu.filter(c=>cat==="todo"||c.id===cat).map(c=>{
+    const its=c.items.filter(i=>!t||(i[0]+" "+i[1]).toLowerCase().includes(t));
+    if(!its.length)return"";
+    return `<section class="sec" id="${c.id}"><h2><span class="dot" style="background:${c.color}"></span>${esc(c.name)}</h2>${c.note?`<p class="note">${esc(c.note)}</p>`:""}${its.map(i=>`<div class="item"><h3>${esc(i[0])}${i[3]?`<span class="badge">${esc(i[3])}</span>`:""}</h3><span class="price">${cop(i[2])}</span>${i[1]?`<p>${esc(i[1])}</p>`:""}</div>`).join("")}</section>`;
+  }).join("");
+  box.innerHTML=html||`<p class="empty">No encontramos “${esc(q.value)}”. Prueba con otro sabor.</p>`;
+};
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.id;for(const c of chips.children)c.setAttribute("aria-pressed",c===b);render();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})});
+q.addEventListener("input",render);
+render();
+}
+</script>
+</body>
+</html>
