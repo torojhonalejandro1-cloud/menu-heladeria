@@ -3,40 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cool Cream · Menú</title>
-<meta name="description" content="Menú de Cool Cream, heladería en el barrio Fátima de Palmira: helados, ensaladas de frutas, cholados, malteadas, waffles y más.">
+<title>Cool Cream · Menú y pedidos</title>
+<meta name="description" content="Pide en línea en Cool Cream, heladería del barrio Fátima en Palmira: helados, ensaladas de frutas, cholados, malteadas, waffles y más. Domicilios por WhatsApp.">
 <meta name="theme-color" content="#ec2a7f">
 <link rel="icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Pacifico&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: alegre, de barrio, con humor; rápido de leer con una mano
+/* VOICE: alegre, de barrio, con humor; rápido de usar con una mano
    IDEA: la pared de la heladería: rosado intenso con chorreado aguamarina
-   PICTURE: el logo de Cool Cream grande en la cabecera, sobre el chorreado
-   COLOUR and TYPE: rosado #ec2a7f dominante, aguamarina #13a3a0 de apoyo, tinta ciruela; Lilita One + Nunito
-   LAYOUT: cabecera con logo, barra de categorías fija, lista con precios alineados, pie con domicilios */
+   PICTURE: logo grande en la cabecera y fotos tipo polaroid de los favoritos
+   COLOUR and TYPE: rosado #ec2a7f, aguamarina #13a3a0, tinta ciruela; Lilita One + Nunito
+   LAYOUT: cabecera, favoritos, categorías fijas, lista con botón +, barra del pedido abajo, hoja de pedido */
 :root{color-scheme:light dark;--bg:light-dark(#fff6fa,#1c1220);--card:light-dark(#fff,#2a1b2f);--ink:light-dark(#2b1b2e,#fbeaf2);--soft:light-dark(#6e5770,#c6adc8);--pink:#ec2a7f;--aqua:#13a3a0;--aqual:#4fd8cc;--line:light-dark(#f6d3e3,#45293f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
 h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.hero{background:var(--pink);color:#fff;position:relative;padding:0 0 44px;overflow:hidden}
-.drip{display:block;width:100%;height:70px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px;align-items:center;margin-top:-6px}
-.hero h1{font:400 clamp(40px,11vw,60px)/1 'Lilita One',sans-serif;letter-spacing:.5px;text-shadow:0 4px 0 rgba(43,27,46,.35)}
-.tagl{font:400 22px Pacifico,cursive;margin-top:6px;color:#fff}
-.hero p{margin:12px 0 0;font-size:16px;max-width:30ch}
-.logo{width:190px;height:190px;filter:drop-shadow(0 8px 14px rgba(43,27,46,.3));animation:bob 5s ease-in-out infinite}
+.hero{background:var(--pink);color:#fff;position:relative;padding:0 0 40px;overflow:hidden}
+.drip{display:block;width:100%;height:64px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px;align-items:center;margin-top:-6px}
+.hero h1{font:400 clamp(40px,11vw,60px)/1 'Lilita One',sans-serif;text-shadow:0 4px 0 rgba(43,27,46,.35)}
+.tagl{font:400 22px Pacifico,cursive;margin-top:6px}
+.hero p{margin:10px 0 0;max-width:32ch}
+.pill{display:inline-block;margin-top:12px;background:#fff;color:var(--pink);border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px}
+.logo{width:180px;height:180px;filter:drop-shadow(0 8px 14px rgba(43,27,46,.3));animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:24px;background:radial-gradient(circle at 12px 0,transparent 12px,var(--bg) 12.5px) 0 0/24px 24px repeat-x}
-@media(max-width:460px){.hgrid{grid-template-columns:minmax(0,1fr) 120px}.logo{width:120px;height:120px}.tagl{font-size:18px}}
+@media(max-width:460px){.hgrid{grid-template-columns:minmax(0,1fr) 116px}.logo{width:116px;height:116px}.tagl{font-size:18px}}
 </style>
 <header class="hero">
   <svg class="drip" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#13a3a0" d="M0 0H600V22q-14 0-14 14v12a10 10 0 0 1-20 0V30q0-12-14-12t-14 12v24a10 10 0 0 1-20 0V26q0-10-12-10t-12 12v8a10 10 0 0 1-20 0V24q0-10-14-10t-14 14v30a10 10 0 0 1-20 0V22q0-10-12-10t-12 10v14a10 10 0 0 1-20 0V26q0-12-14-12t-14 12v20a10 10 0 0 1-20 0V22q0-10-12-10t-12 14v8a10 10 0 0 1-20 0V24q0-12-14-12t-14 12v32a10 10 0 0 1-20 0V26q0-12-12-12t-12 12v10a10 10 0 0 1-20 0V24q0-10-14-10t-14 12v18a10 10 0 0 1-20 0V22q0-10-12-10t-12 12v6a10 10 0 0 1-20 0V22q0-10-12-10t-12 10v26a10 10 0 0 1-20 0V24q0-10-14-10t-14 12v10a10 10 0 0 1-20 0V22q0-10-12-10t-12 12v24a10 10 0 0 1-20 0V22q0-10-12-10H0Z"/></svg>
@@ -45,18 +48,34 @@ h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
       <h1>Cool Cream</h1>
       <div class="tagl">Momentos en bici</div>
       <p>El calor de Palmira tiene cura y queda en el barrio Fátima.</p>
+      <span class="pill">Pide aquí y te llega por WhatsApp</span>
     </div>
     <img class="logo" src="logo.svg" alt="Logo de Cool Cream">
   </div>
 </header>
 
 <style>
+.favs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 4px 10px;scrollbar-width:none}
+.favs::-webkit-scrollbar{display:none}
+.fav{flex:0 0 156px;scroll-snap-align:start;margin:0;background:#fff;padding:7px 7px 0;border-radius:8px;border:2px solid var(--aqual);box-shadow:0 6px 14px rgba(43,27,46,.18)}
+.fav:nth-child(2){border-color:var(--pink);transform:rotate(2deg)}.fav:nth-child(1){transform:rotate(-2deg)}
+.fav img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.fav figcaption{font:400 15px/1 Pacifico,cursive;color:var(--pink);text-align:center;padding:7px 0 9px}
+</style>
+<section class="wrap" aria-label="Favoritos">
+  <div class="favs">
+    <figure class="fav"><img src="foto-ensalada.jpg" alt="Ensalada de frutas con queso"><figcaption>Ensaladas</figcaption></figure>
+    <figure class="fav"><img src="foto-banana.jpg" alt="Banana split"><figcaption>Banana split</figcaption></figure>
+    <figure class="fav"><img src="foto-canasta.jpg" alt="Canasta de helado con fresas"><figcaption>Canasta de helado</figcaption></figure>
+  </div>
+</section>
+
+<style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px 0}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--aqua);border-color:var(--aqua);color:#fff}
-.chip:focus-visible,.q:focus-visible,.wa:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .q{width:100%;margin-top:10px;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Nunito,sans-serif;padding:0 14px}
 </style>
 <nav class="bar" aria-label="Categorías">
@@ -67,57 +86,177 @@ h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
 </nav>
 
 <style>
-main{padding:4px 0 40px}
-.sec{margin-top:28px}
-.sec h2{font:400 30px 'Lilita One',sans-serif;color:var(--pink);display:flex;align-items:center;gap:10px}
-.sec h2::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 4px color-mix(in srgb,var(--aqual) 45%,transparent);flex:none}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:13px 0;border-bottom:2px dotted var(--line)}
-.item h3{font:800 17px Nunito,sans-serif;grid-column:1;grid-row:1}
-.item p{margin:0;color:var(--soft);font-size:15px;grid-column:1}
-.price{font:400 20px 'Lilita One',sans-serif;color:var(--aqua);white-space:nowrap;text-align:right;grid-column:2;grid-row:1}
+main{padding:4px 0 30px}
+.sec{margin-top:26px}
+.sec h2{font:400 30px 'Lilita One',sans-serif;color:var(--pink)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:2px dotted var(--line)}
+.item h3{font:800 17px/1.25 Nunito,sans-serif}
+.item p{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.price{font:400 19px 'Lilita One',sans-serif;color:var(--aqua);white-space:nowrap;display:block;margin-top:2px}
+.qty{display:flex;align-items:center;gap:6px}
+.qb{width:44px;height:44px;border-radius:50%;border:0;background:var(--pink);color:#fff;font:400 26px/1 'Lilita One',sans-serif;cursor:pointer;display:grid;place-items:center}
+.qb.m{background:var(--card);color:var(--pink);border:2px solid var(--pink)}
+.qn{min-width:22px;text-align:center;font-weight:800;font-size:17px}
 .empty{padding:40px 0;text-align:center;color:var(--soft)}
 </style>
 <main class="wrap" id="menu"></main>
 
 <style>
-footer{background:var(--aqua);color:#fff;padding:30px 0 34px;text-align:center}
+footer{background:var(--aqua);color:#fff;padding:28px 0 34px;text-align:center}
 footer h2{font:400 26px 'Lilita One',sans-serif}
 footer p{margin:8px 0}
-.wa{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--pink);color:#fff;font:800 17px Nunito,sans-serif;text-decoration:none;box-shadow:0 4px 0 #b3195e}
+footer a{color:#fff;font-weight:800}
+.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.soc a{background:rgba(255,255,255,.18);padding:10px 16px;border-radius:99px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .num{font-weight:800;white-space:nowrap}
-.small{font-size:13px;opacity:.85;margin-top:14px}
+.small{font-size:13px;opacity:.9;margin-top:14px}
 </style>
 <footer>
   <div class="wrap">
-    <h2>Domicilios en Palmira</h2>
-    <p>Pide por WhatsApp al <span class="num">312 752 3837</span></p>
-    <a class="wa" href="https://wa.me/573127523837">Pedir por WhatsApp</a>
+    <h2>Cool Cream</h2>
     <p>Calle 30 # 7-43, B. Fátima, Palmira</p>
-    <p class="small">Precios en pesos colombianos.</p>
+    <p>WhatsApp <span class="num">312 752 3837</span></p>
+    <div class="soc"><a href="https://www.instagram.com/cool.cream.oficial/">Instagram @cool.cream.oficial</a><a href="https://www.tiktok.com/@coolcream.oficial">TikTok @coolcream.oficial</a></div>
+    <p class="small">Precios en pesos colombianos. El valor del domicilio se confirma por WhatsApp.</p>
   </div>
 </footer>
 
+<style>
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);pointer-events:none}
+.cbtn{pointer-events:auto;max-width:720px;margin:0 auto;width:100%;min-height:58px;border:0;border-radius:18px;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px;font-weight:800;font-size:17px;box-shadow:0 6px 0 #b3195e,0 10px 24px rgba(43,27,46,.25);cursor:pointer;transform:translateY(130%);transition:transform .25s}
+.cart.on .cbtn{transform:none}
+.cbtn .badge{background:#fff;color:var(--pink);border-radius:99px;padding:2px 10px;margin-right:8px}
+.cbtn .tot{font:400 21px 'Lilita One',sans-serif}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(28,18,32,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px max(4vw,16px) calc(20px + env(safe-area-inset-bottom))}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ph h2{font:400 28px 'Lilita One',sans-serif;color:var(--pink)}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:22px;cursor:pointer}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:2px dotted var(--line)}
+.li b{font-weight:800}.li small{color:var(--soft);display:block}
+.sum{display:flex;justify-content:space-between;font:400 22px 'Lilita One',sans-serif;margin:14px 0 4px}
+.sum span:last-child{color:var(--aqua)}
+.note{color:var(--soft);font-size:14px;margin:0 0 10px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.in{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:16px Nunito,sans-serif;padding:10px 12px}
+textarea.in{min-height:70px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;padding:6px;cursor:pointer}
+.seg input:checked+span{background:var(--aqua);border-color:var(--aqua);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.send{width:100%;margin-top:18px;min-height:56px;border:0;border-radius:16px;background:#1faa59;color:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 5px 0 #137a3e}
+.err{color:#d0164f;font-weight:800;margin-top:10px;min-height:1em}
+.clear{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;margin-top:12px;min-height:44px}
+.ok{text-align:center;padding:10px 0}
+.ok p{margin:8px 0}
+</style>
+<div class="cart" id="cart"><button class="cbtn" id="open" type="button"><span><span class="badge" id="cnt">0</span>Ver mi pedido</span><span class="tot" id="tot">$0</span></button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+  <div class="panel">
+    <div class="ph"><h2 id="st">Tu pedido</h2><button class="x" id="close" type="button" aria-label="Cerrar">×</button></div>
+    <div id="lines"></div>
+    <div class="sum"><span>Total productos</span><span id="tot2">$0</span></div>
+    <p class="note" id="dnote">El valor del domicilio se confirma por WhatsApp.</p>
+    <form id="form" novalidate>
+      <label for="nom">Tu nombre</label>
+      <input class="in" id="nom" autocomplete="name" required>
+      <label>¿Cómo lo quieres?</label>
+      <div class="seg">
+        <label style="margin:0"><input type="radio" name="ent" value="Domicilio" checked><span>Domicilio</span></label>
+        <label style="margin:0"><input type="radio" name="ent" value="Recoger en la heladería"><span>Recojo en la heladería</span></label>
+      </div>
+      <div id="dir">
+        <label for="adr">Dirección y barrio</label>
+        <input class="in" id="adr" autocomplete="street-address" placeholder="Ej: Calle 31 # 8-20, Fátima">
+      </div>
+      <label>Forma de pago</label>
+      <div class="seg">
+        <label style="margin:0"><input type="radio" name="pag" value="Efectivo" checked><span>Efectivo</span></label>
+        <label style="margin:0"><input type="radio" name="pag" value="Transferencia"><span>Transferencia</span></label>
+      </div>
+      <div id="cam"><label for="bill">¿Con cuánto pagas? (para llevar el cambio)</label>
+      <input class="in" id="bill" inputmode="numeric" placeholder="Ej: 50.000"></div>
+      <label for="obs">Notas (sabores, sin queso, etc.)</label>
+      <textarea class="in" id="obs" placeholder="Ej: cono de fresa y chocolate"></textarea>
+      <button class="send" type="submit">Enviar pedido por WhatsApp</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <button class="clear" id="clr" type="button">Vaciar pedido</button>
+  </div>
+</div>
+
 <script>
 {
-const menu=[{"id": "helados", "name": "Helados", "items": [["Cono 1 bola", "", 5000], ["Cono 2 bolas", "", 8000], ["Estrella 1 bola", "", 7000], ["Estrella 2 bolas", "", 9000], ["Banana split", "Banano, fresas, 3 bolas de helado, chocolate, chips y barquillo", 14000], ["Copa de helado", "Fruta, crema de la casa y dos bolas de helado", 13000], ["Brownie con helado", "", 12000], ["Affogato", "Café amargo con bola de helado", 9000]]}, {"id": "frutas", "name": "Ensaladas y frutas", "items": [["Ensalada solo fruta", "", 11000], ["Ensalada pequeña sin helado", "Frutas, salsa de la casa y queso", 12000], ["Ensalada pequeña", "", 13500], ["Ensalada grande sin helado", "Frutas, salsa de la casa y queso", 14000], ["Ensalada grande", "", 16000], ["Fresas o duraznos con crema", "Fresas o duraznos con crema de la casa y queso", 12000], ["Salpicón", "", 6000], ["Salpicón con helado", "", 9000]]}, {"id": "cholados", "name": "Cholados", "items": [["Cholado sencillo", "", 6000], ["Cholado maracuyá o lulo", "", 9000], ["Cholado de fruta", "", 9000]]}, {"id": "bebidas", "name": "Bebidas", "items": [["Malteada", "", 12000], ["Soda michelada", "Frutos rojos, maracuyá y lulo", 15000], ["Jugo natural en agua", "", 7000], ["Jugo natural en leche", "", 9000], ["Milo caliente o frío", "", 8000], ["Champús", "", 4000], ["Soda", "", 4000], ["Agua", "", 3000]]}, {"id": "antojos", "name": "Waffles y antojos", "items": [["Waffle sencillo", "", 14000], ["Waffle con helado", "", 17000], ["Oblea sencilla", "", 6000], ["Oblea con fruta", "", 11000], ["Masas de pandebono", "", 8000], ["Arroz de leche", "", 10000], ["Mokai", "", 7000]]}, {"id": "adiciones", "name": "Adiciones", "items": [["Fruta", "", 3000], ["Queso", "", 3000], ["Helado", "", 3500]]}];
+const menu=[{"id": "helados", "name": "Helados", "items": [["Cono 1 bola", "", 5000], ["Cono 2 bolas", "", 8000], ["Estrella 1 bola", "", 7000], ["Estrella 2 bolas", "", 10000], ["Banana split", "Banano, fresas, 3 bolas de helado, chocolate, chips y barquillo", 14000], ["Copa de helado", "Fruta, crema de la casa y dos bolas de helado", 13000], ["Brownie con helado", "", 12000], ["Affogato", "Café amargo con bola de helado", 9000]]}, {"id": "frutas", "name": "Ensaladas y frutas", "items": [["Ensalada solo fruta", "", 11000], ["Ensalada pequeña sin helado", "Frutas, salsa de la casa y queso", 12000], ["Ensalada pequeña", "", 13500], ["Ensalada grande sin helado", "Frutas, salsa de la casa y queso", 14000], ["Ensalada grande", "", 17000], ["Yogurt con fruta", "", 15000], ["Fresas o duraznos con crema", "Fresas o duraznos con crema de la casa y queso", 12000], ["Salpicón", "", 6000], ["Salpicón con helado", "", 9000]]}, {"id": "cholados", "name": "Cholados", "items": [["Cholado sencillo", "", 6000], ["Cholado maracuyá o lulo", "", 9000], ["Cholado de fruta", "", 9000]]}, {"id": "bebidas", "name": "Bebidas", "items": [["Malteada", "", 12000], ["Soda michelada", "Frutos rojos, maracuyá y lulo", 15000], ["Jugo natural en agua", "", 7000], ["Jugo natural en leche", "", 9000], ["Milo caliente o frío", "", 8000], ["Champús", "", 6000], ["Champús para llevar", "", 5000], ["Soda", "", 4000], ["Agua", "", 2000]]}, {"id": "antojos", "name": "Waffles y antojos", "items": [["Waffle sencillo", "", 14000], ["Waffle con helado", "", 17000], ["Oblea sencilla", "", 6000], ["Oblea con fruta", "", 11000], ["Arroz de leche", "", 11000], ["Arroz de leche con queso", "", 12500]]}, {"id": "perros", "name": "Para tu perro", "items": [["Helado para perro", "Hígado-miel o yogurt de pollo", 7000]]}, {"id": "adiciones", "name": "Adiciones", "items": [["Fruta", "", 3000], ["Queso", "", 3000], ["Helado", "", 3500]]}], WA="573127523837";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cop=n=>"$"+n.toLocaleString("es-CO");
-const chips=document.getElementById("chips"),box=document.getElementById("menu"),q=document.getElementById("q");
+const $=id=>document.getElementById(id);
+const all={};menu.forEach(c=>c.items.forEach((i,k)=>all[c.id+"-"+k]={n:i[0],p:i[2],c:c.name}));
+let cart={};try{const s=JSON.parse(localStorage.getItem("cc-cart")||"{}");for(const k in s)if(all[k]&&s[k]>0)cart[k]=s[k]}catch(e){}
+const save=()=>{try{localStorage.setItem("cc-cart",JSON.stringify(cart))}catch(e){}};
 let cat="todo";
-chips.innerHTML=[["todo","Todo"],...menu.map(c=>[c.id,c.name])].map(([id,n])=>`<button class="chip" data-id="${id}" aria-pressed="${id==="todo"}">${esc(n)}</button>`).join("");
+$("chips").innerHTML=[["todo","Todo"],...menu.map(c=>[c.id,c.name])].map(([id,n])=>`<button class="chip" data-id="${id}" aria-pressed="${id==="todo"}">${esc(n)}</button>`).join("");
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const qtyHtml=k=>{const n=cart[k]||0;return n?`<div class="qty"><button class="qb m" data-k="${k}" data-d="-1" aria-label="Quitar uno de ${esc(all[k].n)}">−</button><span class="qn">${n}</span><button class="qb" data-k="${k}" data-d="1" aria-label="Agregar otro ${esc(all[k].n)}">+</button></div>`:`<button class="qb" data-k="${k}" data-d="1" aria-label="Agregar ${esc(all[k].n)}">+</button>`};
 const render=()=>{
-  const t=norm(q.value.trim());
+  const t=norm($("q").value.trim());
   const html=menu.filter(c=>cat==="todo"||c.id===cat).map(c=>{
-    const its=c.items.filter(i=>!t||norm(i[0]+" "+i[1]+" "+c.name).includes(t));
+    const its=c.items.map((i,k)=>[i,c.id+"-"+k]).filter(([i])=>!t||norm(i[0]+" "+i[1]+" "+c.name).includes(t));
     if(!its.length)return"";
-    return `<section class="sec" id="${c.id}"><h2>${esc(c.name)}</h2>${its.map(i=>`<div class="item"><h3>${esc(i[0])}</h3><span class="price">${cop(i[2])}</span>${i[1]?`<p>${esc(i[1])}</p>`:""}</div>`).join("")}</section>`;
+    return `<section class="sec"><h2>${esc(c.name)}</h2>${its.map(([i,k])=>`<div class="item"><div><h3>${esc(i[0])}</h3>${i[1]?`<p>${esc(i[1])}</p>`:""}<span class="price">${cop(i[2])}</span></div><div id="q-${k}">${qtyHtml(k)}</div></div>`).join("")}</section>`;
   }).join("");
-  box.innerHTML=html||`<p class="empty">No encontramos “${esc(q.value)}”. Prueba con otra palabra.</p>`;
+  $("menu").innerHTML=html||`<p class="empty">No encontramos “${esc($("q").value)}”. Prueba con otra palabra.</p>`;
 };
-chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.id;for(const c of chips.children)c.setAttribute("aria-pressed",c===b);render();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})});
-q.addEventListener("input",render);
-render();
+const total=()=>Object.entries(cart).reduce((s,[k,n])=>s+all[k].p*n,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const lines=()=>{
+  const e=Object.entries(cart);
+  $("lines").innerHTML=e.length?e.map(([k,n])=>`<div class="li"><div><b>${esc(all[k].n)}</b><small>${cop(all[k].p)} c/u · ${cop(all[k].p*n)}</small></div>${qtyHtml(k)}</div>`).join(""):`<p class="empty">Tu pedido está vacío. Agrega algo rico del menú.</p>`;
+};
+const update=()=>{
+  $("cnt").textContent=count();$("tot").textContent=cop(total());$("tot2").textContent=cop(total());
+  $("cart").classList.toggle("on",count()>0);
+  for(const k in all){const el=$("q-"+k);if(el)el.innerHTML=qtyHtml(k)}
+  if($("sheet").classList.contains("on"))lines();
+  save();
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".qb");if(!b)return;
+  const k=b.dataset.k;cart[k]=(cart[k]||0)+Number(b.dataset.d);if(cart[k]<=0)delete cart[k];update();
+});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.id;for(const c of $("chips").children)c.setAttribute("aria-pressed",c===b);render();window.scrollTo({top:document.querySelector(".bar").offsetTop,behavior:"smooth"})});
+$("q").addEventListener("input",render);
+const open=()=>{lines();$("sheet").classList.add("on");document.body.style.overflow="hidden";$("close").focus()};
+const close=()=>{$("sheet").classList.remove("on");document.body.style.overflow="";$("open").focus()};
+$("open").addEventListener("click",open);$("close").addEventListener("click",close);
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("on"))close()});
+const sync=()=>{const dom=document.querySelector("input[name=ent]:checked").value==="Domicilio";$("dir").style.display=dom?"":"none";$("dnote").style.display=dom?"":"none";$("cam").style.display=document.querySelector("input[name=pag]:checked").value==="Efectivo"?"":"none"};
+document.querySelectorAll("input[name=ent],input[name=pag]").forEach(r=>r.addEventListener("change",sync));sync();
+try{const d=JSON.parse(localStorage.getItem("cc-datos")||"{}");if(d.nom)$("nom").value=d.nom;if(d.adr)$("adr").value=d.adr}catch(e){}
+$("clr").addEventListener("click",()=>{cart={};update();lines()});
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const ent=document.querySelector("input[name=ent]:checked").value,pag=document.querySelector("input[name=pag]:checked").value;
+  const nom=$("nom").value.trim(),adr=$("adr").value.trim();
+  if(!count()){$("err").textContent="Agrega al menos un producto.";return}
+  if(!nom){$("err").textContent="Escribe tu nombre.";$("nom").focus();return}
+  if(ent==="Domicilio"&&!adr){$("err").textContent="Escribe la dirección para el domicilio.";$("adr").focus();return}
+  $("err").textContent="";
+  try{localStorage.setItem("cc-datos",JSON.stringify({nom,adr}))}catch(e){}
+  let m="¡Hola Cool Cream! 🍦 Quiero hacer este pedido:\n\n";
+  for(const[k,n]of Object.entries(cart))m+=`• ${n} x ${all[k].n} — ${cop(all[k].p*n)}\n`;
+  m+=`\n*Total productos: ${cop(total())}*\n\nNombre: ${nom}\nEntrega: ${ent}\n`;
+  if(ent==="Domicilio")m+=`Dirección: ${adr}\n`;
+  m+=`Pago: ${pag}\n`;
+  if(pag==="Efectivo"&&$("bill").value.trim())m+=`Pago con: ${$("bill").value.trim()}\n`;
+  if($("obs").value.trim())m+=`Notas: ${$("obs").value.trim()}\n`;
+  location.href=`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+});
+render();update();
 }
 </script>
 </body>
